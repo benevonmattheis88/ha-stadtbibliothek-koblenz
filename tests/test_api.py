@@ -199,3 +199,17 @@ def test_fresh_loan_note():
     assert loans["Film B"].renew_note == "heute ausgeliehen"
     loans = {l.title: l for l, _ in api._parse_loans(html, date(2026, 11, 7))}
     assert "heute schon verlängert" in loans["Film B"].renew_note
+
+
+def test_reservation_koblenz_wording():
+    html = api.BeautifulSoup("""<div class="MessageBrowseItemDetailsCell"><table>
+<tr><td>Titel</td><td>Farm der Tiere</td></tr><tr><td>Status</td><td>Soll abgeholt werden</td></tr>
+<tr><td>bis</td><td>14/12/2026</td></tr><tr><td>Warteliste</td><td>1 von 1</td></tr>
+</table></div>
+<div class="MessageBrowseItemDetailsCellStripe"><table>
+<tr><td>Titel</td><td>Anderes</td></tr><tr><td>Status</td><td>Bei der Suche</td></tr>
+</table></div>""", "html.parser")
+    res = {r["title"]: r for r in api._parse_reservations(html)}
+    assert res["Farm der Tiere"]["ready"] is True
+    assert res["Farm der Tiere"]["pickup_until"] == "2026-12-14"
+    assert res["Anderes"]["ready"] is False

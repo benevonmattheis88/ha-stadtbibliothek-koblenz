@@ -23,7 +23,7 @@ Ausweisnummer und PIN werden nur in Home Assistant gespeichert. Mehrere Ausweise
 | Sensor *Ausleihen* | Anzahl; Attribut `loans` mit `title`, `author`, `barcode`, `due_date`, `days_left`, `renewable`, `renew_note`; `overdue_count` |
 | Sensor *Nächste Rückgabe* | Datum; Attribute `titles`, `days_left` |
 | Sensor *Gebühren* | offener Betrag in €; Attribut `kontouebersicht` (ohne persönliche Daten) |
-| Sensor *Vormerkungen* | Anzahl; Attribute `reservations`, `ready_count`, `ready_titles` |
+| Sensor *Vormerkungen* | Anzahl; Attribute `reservations` (mit `ready`, `pickup_until`), `ready_count`, `ready_titles`, `abholen_bis` |
 | Sensor *Ausweis gültig bis* | Datum; Attribut `days_left` |
 | Knopf *Alle verlängern* | verlängert alle Medien, die gerade verlängerbar sind |
 | Sensor *Historie* | Anzahl zurückgegebener Medien seit Beginn der Aufzeichnung; Attribute `zuletzt` (die letzten 20), `dieses_jahr`, `aufgezeichnet_seit` |

@@ -25,6 +25,9 @@ NOT_DUE_LABEL = re.compile(r"ausgeliehen|entliehen|ausleih|seit|vorgemerkt", re.
 DATE_RE = re.compile(r"(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})\b")
 MAX_PAGES = 10
 RENEW_RE = re.compile(r"renewItem\('[0-9]+',\s*'(.*?)'\)")
+READY_RE = re.compile(
+    r"abhol|abgeholt|liegt bereit|liegt zur abholung|bereitgestellt|eingetroffen", re.I
+)
 CANNOT_RENEW_RE = re.compile(r"CannotRenewLoan\('[0-9]+',\s*'(.*?)'")
 
 
@@ -200,11 +203,20 @@ def _parse_reservations(soup) -> list[dict]:
         if not title:
             continue
         text = " ".join(fields.values()) + " " + _text(table)
+        # Koblenz: Status "Soll abgeholt werden" mit Feld "bis: 14/12/2026"
+        ready = bool(READY_RE.search(fields.get("Status") or text))
+        pickup = None
+        if ready:
+            for k, v in fields.items():
+                if re.fullmatch(r"bis|abholen bis|abholfrist|bereit bis", k.strip(), re.I):
+                    pickup = _parse_date(v)
+                    break
         out.append(
             {
                 "title": title,
                 "author": fields.get("Verfasser") or fields.get("Autor"),
-                "ready": bool(re.search(r"abhol|liegt bereit|bereitgestellt|eingetroffen", text, re.I)),
+                "ready": ready,
+                "pickup_until": pickup.isoformat() if pickup else None,
                 "details": {k: v for k, v in fields.items() if k and k != "Titel"},
             }
         )

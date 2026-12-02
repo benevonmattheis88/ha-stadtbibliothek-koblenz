@@ -120,6 +120,11 @@ class ReservationsSensor(_Base, SensorEntity):
             "reservations": res,
             "ready_count": sum(1 for r in res if r.get("ready")),
             "ready_titles": [r["title"] for r in res if r.get("ready")],
+            # frühestes Abholende aller abholbereiten Vormerkungen
+            "abholen_bis": min(
+                (r["pickup_until"] for r in res if r.get("ready") and r.get("pickup_until")),
+                default=None,
+            ),
         }
 
 
