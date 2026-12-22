@@ -75,7 +75,7 @@ actions:
 | Verlängern (Dienst) | ✅ 12.11.2026 |
 | Automatisch verlängern (mit Push) | ✅ 12.11.2026 |
 | Vormerkungen lesen | ✅ 30.10.2026 |
-| Vormerkung „abholbereit“ | ⏳ noch offen |
+| Vormerkung „abholbereit“ (mit Push) | ✅ 04.12.2026 |
 | Gebühren > 0 € | ✅ 30.10.2026 |
 | Historie (Rückgabe erkannt) | ✅ 13.11.2026 |
 
